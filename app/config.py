@@ -33,7 +33,10 @@ _load_env_file(ENV_FILE)
 APP_NAME = "ScopeSign"
 APP_VERSION = "0.1.0"
 
-HOST = os.environ.get("SCOPESIGN_HOST", "127.0.0.1")
+# On hosting platforms (Render, Railway, …) PORT is always injected.
+# Default to 0.0.0.0 when PORT is present so the port-scan passes without
+# needing an explicit SCOPESIGN_HOST env var.
+HOST = os.environ.get("SCOPESIGN_HOST", "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
 # Hosting platforms (Render, Railway, ...) inject PORT; honour it when present.
 PORT = int(os.environ.get("SCOPESIGN_PORT") or os.environ.get("PORT") or "8000")
 
