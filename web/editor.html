@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit proposal · ScopeSign</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">S</span> ScopeSign</a>
+      <a href="/" class="muted small">← Dashboard</a>
+      <span class="spacer"></span>
+      <span class="small muted" id="dirty"></span>
+      <a class="btn" id="view-public" href="#" target="_blank" rel="noopener">View public page ↗</a>
+      <button class="btn" id="save">Save</button>
+      <button class="btn btn-success" id="publish">Publish</button>
+      <button class="btn btn-ghost" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="loading" class="empty">Loading…</div>
+    <div class="editor-layout hidden" id="editor">
+      <div>
+        <div class="card"><div class="card-body">
+          <div class="section-title">
+            <h2 style="margin:0">Basics</h2>
+            <span id="status-badge"></span>
+          </div>
+          <div class="field"><label>Title</label><input type="text" id="f-title" maxlength="200"></div>
+          <div class="field-row">
+            <div class="field"><label>Client name</label><input type="text" id="f-client_name" maxlength="200"></div>
+            <div class="field"><label>Client email</label><input type="email" id="f-client_email" maxlength="200"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Currency (3 letters)</label><input type="text" id="f-currency" maxlength="3" style="text-transform:uppercase"></div>
+            <div class="field"><label>Valid until</label><input type="date" id="f-valid_until"></div>
+            <div class="field"><label>Status</label>
+              <select id="f-status">
+                <option value="draft">Draft (hidden)</option>
+                <option value="published">Published (live link works)</option>
+                <option value="approved">Approved (signed)</option>
+                <option value="declined">Declined (changes requested)</option>
+              </select>
+              <div class="help">Approved / declined are normally set by the client on the public page.</div>
+            </div>
+          </div>
+          <div class="field"><label>Summary (written to the client)</label><textarea id="f-summary" rows="4"></textarea></div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <div class="section-title"><h2 style="margin:0">Scope</h2><button class="btn btn-sm" id="add-scope">+ Add item</button></div>
+          <div class="item-list" id="scope-list"></div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <div class="section-title"><h2 style="margin:0">Timeline</h2><button class="btn btn-sm" id="add-timeline">+ Add milestone</button></div>
+          <div class="item-list" id="timeline-list"></div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <div class="section-title">
+            <div><h2 style="margin:0">Pricing</h2><div class="small muted">Optional items are add-ons the client can tick on the public page.</div></div>
+            <button class="btn btn-sm" id="add-line">+ Add line item</button>
+          </div>
+          <div class="item-list" id="line-list"></div>
+          <div class="totals" id="totals"></div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <h2>Terms</h2>
+          <textarea id="f-terms" rows="4" placeholder="Payment terms, assumptions, revision policy…"></textarea>
+        </div></div>
+
+        <div class="btn-row" style="margin-top:16px; justify-content:space-between">
+          <button class="btn btn-danger" id="delete">Delete proposal</button>
+          <div class="btn-row">
+            <button class="btn" id="save-2">Save</button>
+            <button class="btn btn-success" id="publish-2">Publish</button>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card"><div class="card-body">
+          <h2>Share</h2>
+          <div class="copy-row"><code id="public-url"></code><button class="btn" id="copy-url">Copy</button></div>
+          <div class="help" id="share-help"></div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <div class="section-title"><h2 style="margin:0">Client activity</h2><span class="small muted" id="activity-updated"></span></div>
+          <dl class="kv" id="activity-kv"></dl>
+          <div id="decision-box"></div>
+          <h3 style="margin-top:16px">Comments <span class="muted" id="comments-count"></span></h3>
+          <div id="comments"></div>
+        </div></div>
+
+        <div class="card"><div class="card-body small muted">
+          <div class="kv"><dt>Created</dt><dd id="meta-created"></dd><dt>Source</dt><dd id="meta-source"></dd><dt>ID</dt><dd id="meta-id"></dd></div>
+          <p style="margin-top:10px">Ask Claude to change this proposal: <em>"Update proposal #<span id="meta-id-2"></span>: add a training session line item for $900."</em></p>
+        </div></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# ScopeSign has no third-party dependencies.
+# All packages used (urllib, sqlite3, http.server, etc.) are part of the
+# Python standard library.  This file exists so Render recognises the repo
+# as a Python project and runs it with the right Python version.
+# (Render's Python build pack is triggered by requirements.txt or Pipfile.)

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposal · ScopeSign</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="container narrow">
+    <div id="loading" class="empty">Loading proposal…</div>
+
+    <div id="unavailable" class="card hidden"><div class="card-body" style="text-align:center;padding:48px">
+      <h1 style="font-size:22px">This proposal isn't available</h1>
+      <p class="muted" id="unavailable-msg"></p>
+    </div></div>
+
+    <div id="doc" class="hidden">
+      <div id="banner"></div>
+      <article class="card">
+        <header class="doc-header">
+          <div class="eyebrow">Proposal · prepared by <span id="prepared-by"></span></div>
+          <h1 id="title"></h1>
+          <div class="muted">Prepared for <strong id="client"></strong><span id="valid"></span></div>
+        </header>
+
+        <section class="doc-section"><h2>Summary</h2><p class="pre" id="summary" style="font-size:16px"></p></section>
+        <section class="doc-section"><h2>Scope of work</h2><div id="scope"></div></section>
+        <section class="doc-section" id="timeline-section"><h2>Timeline</h2><ul class="timeline" id="timeline"></ul></section>
+
+        <section class="doc-section">
+          <h2>Investment</h2>
+          <p class="small muted" id="pricing-help">Tick the optional add-ons you want - the total updates instantly.</p>
+          <table id="pricing"></table>
+          <div class="totals" id="totals"></div>
+        </section>
+
+        <section class="doc-section" id="terms-section"><h2>Terms</h2><p class="pre" id="terms"></p></section>
+
+        <section class="doc-section" id="decision-section">
+          <h2>Approve this proposal</h2>
+          <p class="muted small">Typing your name below acts as your electronic signature for this proposal.</p>
+          <form id="approve-form" novalidate>
+            <div class="field-row">
+              <div class="field"><label for="signer_name">Full name</label><input type="text" id="signer_name" maxlength="120" placeholder="Jane Doe" required></div>
+              <div class="field"><label for="signer_email">Email</label><input type="email" id="signer_email" maxlength="200" placeholder="jane@company.com"></div>
+            </div>
+            <div class="field"><label class="check"><input type="checkbox" id="agreed"> I agree to the scope, pricing and terms above</label></div>
+            <div class="error" id="approve-error"></div>
+            <div class="btn-row">
+              <button class="btn btn-success" type="submit" id="approve-btn">✍️ Approve &amp; sign</button>
+              <button class="btn" type="button" id="request-changes-btn">Request changes</button>
+            </div>
+            <div class="field hidden" id="changes-box" style="margin-top:12px">
+              <label for="note">What should change?</label>
+              <textarea id="note" rows="3" placeholder="e.g. Please remove the photography day and split the timeline into two phases."></textarea>
+              <div class="btn-row" style="margin-top:8px"><button class="btn btn-danger" type="button" id="send-changes-btn">Send change request</button></div>
+            </div>
+          </form>
+        </section>
+
+        <section class="doc-section">
+          <h2>Comments &amp; questions <span class="muted" id="comments-count"></span></h2>
+          <div id="comments"></div>
+          <form id="comment-form" novalidate style="margin-top:16px">
+            <div class="field-row">
+              <div class="field"><label for="c_name">Your name</label><input type="text" id="c_name" maxlength="120" required></div>
+            </div>
+            <div class="field"><label for="c_body">Comment</label><textarea id="c_body" rows="3" maxlength="5000" required placeholder="Ask a question or leave feedback for the team"></textarea></div>
+            <div class="error" id="comment-error"></div>
+            <button class="btn btn-primary" type="submit" id="comment-btn">Post comment</button>
+          </form>
+        </section>
+      </article>
+      <div class="footer">Powered by ScopeSign · <span id="views"></span></div>
+    </div>
+  </main>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/public.js"></script>
+</body>
+</html>

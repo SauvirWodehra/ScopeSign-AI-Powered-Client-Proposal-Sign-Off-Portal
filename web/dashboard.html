@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · ScopeSign</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">S</span> ScopeSign</a>
+      <span class="muted small" id="workspace-name"></span>
+      <span class="spacer"></span>
+      <button class="btn" id="open-connect">⚡ Connect to Claude</button>
+      <button class="btn btn-primary" id="new-proposal">+ New proposal</button>
+      <button class="btn btn-ghost" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid grid-4" id="stats">
+      <div class="card stat"><div class="label">Proposals</div><div class="value" id="stat-total">–</div></div>
+      <div class="card stat"><div class="label">Live (published)</div><div class="value" id="stat-live">–</div></div>
+      <div class="card stat"><div class="label">Approved value</div><div class="value" id="stat-approved">–</div></div>
+      <div class="card stat"><div class="label">Client views</div><div class="value" id="stat-views">–</div></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-body" style="padding-bottom:0">
+        <div class="section-title">
+          <div>
+            <h2 style="margin:0">Proposals</h2>
+            <div class="small muted"><span class="live-dot"></span>Auto-refreshes - anything Claude creates shows up here within a few seconds.</div>
+          </div>
+          <div class="tabs" id="filters">
+            <button class="tab active" data-status="">All</button>
+            <button class="tab" data-status="draft">Drafts</button>
+            <button class="tab" data-status="published">Published</button>
+            <button class="tab" data-status="approved">Approved</button>
+            <button class="tab" data-status="declined">Declined</button>
+          </div>
+        </div>
+      </div>
+      <div id="list"></div>
+    </div>
+  </main>
+
+  <!-- Connect to Claude modal -->
+  <div class="modal-backdrop hidden" id="connect-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="margin:0">Connect to Claude</h2>
+        <button class="btn btn-ghost" id="close-connect">✕</button>
+      </div>
+      <div class="modal-body" id="connect-body">Loading…</div>
+    </div>
+  </div>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/dashboard.js"></script>
+</body>
+</html>

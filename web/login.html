@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · ScopeSign</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="auth">
+    <div class="card auth-card">
+      <div class="brand" style="margin-bottom:18px"><span class="brand-mark">S</span> ScopeSign</div>
+      <h1 style="font-size:22px">Sign in to your workspace</h1>
+      <p class="muted">Claude drafts the proposal. You price it. Your client signs it.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" value="demo@example.com" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" value="demo1234" autocomplete="current-password" required>
+        </div>
+        <div class="error" id="error"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="submit">Sign in</button>
+      </form>
+      <p class="help" style="margin-top:14px">Test account pre-filled: <span class="mono">demo@example.com</span> / <span class="mono">demo1234</span></p>
+    </div>
+  </div>
+  <script src="/assets/common.js"></script>
+  <script>
+    qs('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      qs('error').textContent = '';
+      qs('submit').disabled = true;
+      try {
+        await api('POST', '/api/login', { email: qs('email').value, password: qs('password').value });
+        const next = new URLSearchParams(location.search).get('next');
+        location.href = next && next.startsWith('/') ? next : '/';
+      } catch (err) {
+        qs('error').textContent = err.message;
+        qs('submit').disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

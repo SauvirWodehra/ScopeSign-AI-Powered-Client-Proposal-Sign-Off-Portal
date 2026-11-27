@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: scopesign
+    runtime: python
+    buildCommand: ""          # nothing to install
+    startCommand: python server.py
+    envVars:
+      - key: SCOPESIGN_HOST
+        value: "0.0.0.0"
+      - key: SUPABASE_URL
+        sync: false           # paste in Render dashboard — do NOT commit the real value
+      - key: SUPABASE_KEY
+        sync: false           # paste in Render dashboard — do NOT commit the real value
+      # Uncomment and set after you know your Render URL:
+      # - key: SCOPESIGN_BASE_URL
+      #   value: https://scopesign.onrender.com
